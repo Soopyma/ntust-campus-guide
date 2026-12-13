@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="第一次來臺科？用互動校園地圖認識大樓、處室與生活設施。">
+  <title>臺科漫遊｜校園導覽</title>
+  <link rel="preconnect" href="https://www.ntust.edu.tw">
+  <link rel="preconnect" href="https://www.academic.ntust.edu.tw">
+  <link rel="preconnect" href="https://www.general.ntust.edu.tw">
+  <link rel="preconnect" href="https://library.ntust.edu.tw">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="臺科漫遊首頁">
+      <span class="brand-mark">臺</span>
+      <span><strong>臺科校園導覽</strong><small>臺北校本部</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主要導覽">
+      <a href="#map">校園地圖</a>
+      <a href="#directory">找大樓與處室</a>
+      <a href="#tips">訪客須知</a>
+    </nav>
+    <a class="official-link" href="https://www.ntust.edu.tw/" target="_blank" rel="noreferrer">臺科大官網 <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="location-label"><span class="location-marker"></span> 臺北校本部・基隆路四段 43 號</p>
+        <h1>第一次到臺科，<br>從你要去的地方開始。</h1>
+        <p class="hero-lede">點選校園地圖上的大樓，查看用途、進駐處室、樓層與設施；也可以直接搜尋目的地。</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#map">查看校園地圖 <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#directory">瀏覽大樓與處室</a>
+        </div>
+        <div class="hero-note">地圖涵蓋行政、教學研究、生活服務、運動與住宿地點。</div>
+      </div>
+      <aside class="address-strip" aria-label="校園地址">
+        <span class="address-code">43</span>
+        <span class="address-copy"><strong>臺科大校本部</strong><small>臺北市大安區基隆路四段 43 號</small></span>
+        <a href="https://maps.google.com/?q=National+Taiwan+University+of+Science+and+Technology" target="_blank" rel="noreferrer">開啟導航 ↗</a>
+      </aside>
+    </section>
+
+    <section class="explore-section" id="map">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">互動地圖</p>
+          <h2>點一棟樓，看看裡面有哪些服務。</h2>
+        </div>
+        <p class="section-intro">點地圖上的標記，或從下方搜尋大樓與處室。<br>先選目的，再開始認識臺科。</p>
+      </div>
+
+      <div class="map-controls">
+        <div class="quick-filters" role="group" aria-label="依需求篩選地點">
+          <button class="filter-chip is-active" type="button" data-filter="all">全部地點</button>
+          <button class="filter-chip" type="button" data-filter="admin">行政服務</button>
+          <button class="filter-chip" type="button" data-filter="study">教學與研究</button>
+          <button class="filter-chip" type="button" data-filter="life">生活服務</button>
+          <button class="filter-chip" type="button" data-filter="sport">運動與住宿</button>
+        </div>
+        <label class="search-box map-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="sr-only">搜尋大樓或處室</span>
+          <input type="search" id="building-search" placeholder="搜尋大樓或處室" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+      </div>
+
+      <div class="guide-layout">
+        <section class="map-card" aria-label="臺科大校園地圖">
+          <div class="map-topline">
+            <div><span class="live-dot"></span><span>臺北校本部</span><span class="map-separator">·</span><span id="map-count">載入地點中</span></div>
+            <a href="https://www.ntust.edu.tw/p/412-1000-102.php?Lang=zh-tw" target="_blank" rel="noreferrer">校方原始配置圖 ↗</a>
+          </div>
+          <div class="map-frame">
+            <div class="map-fallback" aria-hidden="true">
+              <div class="fallback-road road-north"></div><div class="fallback-road road-south"></div>
+              <div class="fallback-path path-one"></div><div class="fallback-path path-two"></div>
+              <div class="fallback-green green-one"></div><div class="fallback-green green-two"></div>
+              <span class="fallback-label label-keelung">往基隆</span><span class="fallback-label label-gongguan">往公館</span>
+            </div>
+            <img class="campus-map" id="campus-map"
+                 src="https://www.ntust.edu.tw/var/file/0/1000/img/4/layout_ntust_20251205-M.jpg"
+                 alt="臺科大校本部平面配置圖；地圖標記可點選查看大樓介紹"
+                 width="1680" height="990" referrerpolicy="no-referrer">
+            <div class="map-wash" aria-hidden="true"></div>
+            <div class="map-pins" id="map-pins" aria-label="地圖地點"></div>
+            <div class="map-load-note" id="map-load-note" hidden>校方地圖暫時無法載入；仍可使用下方地點目錄與地圖標記。</div>
+          </div>
+          <div class="map-legend"><span><i class="legend-dot legend-admin"></i>行政</span><span><i class="legend-dot legend-study"></i>教學研究</span><span><i class="legend-dot legend-life"></i>生活服務</span></div>
+          <div class="map-caption">
+            <span><strong>快速找到：</strong>註冊組在行政大樓 AD・國際事務處在國際大樓 IB</span>
+            <span class="caption-arrow" aria-hidden="true">↗</span>
+          </div>
+        </section>
+
+        <aside class="detail-card" id="detail-panel" aria-live="polite" aria-label="地點介紹">
+          <div class="detail-welcome" id="detail-welcome">
+            <div class="welcome-icon"><span>找</span></div>
+            <h3>選擇目的地</h3>
+            <p>點選地圖上的標記，或搜尋處室名稱。這裡會顯示大樓用途、進駐單位與參訪資訊。</p>
+            <div class="popular-list">
+              <span>初訪常用</span>
+              <button type="button" data-select="AD">註冊、教務與行政 <b>↗</b></button>
+              <button type="button" data-select="IB">國際事務與語言服務 <b>↗</b></button>
+              <button type="button" data-select="LIB">圖書館與自習空間 <b>↗</b></button>
+            </div>
+          </div>
+          <div class="detail-content" id="detail-content" hidden></div>
+        </aside>
+      </div>
+      <div class="map-footnote"><span>資料依校方公開資訊整理</span><span>開放時間、房間與服務異動請以各單位公告為準。</span></div>
+    </section>
+
+    <section class="directory-section" id="directory">
+      <div class="directory-heading">
+        <div>
+          <p class="section-label">校園地點目錄</p>
+          <h2>按大樓或服務找地點</h2>
+        </div>
+      </div>
+      <div class="directory-meta"><span id="results-count">所有校園地點</span><span>選取地點後，地圖與介紹同步更新</span></div>
+      <div class="building-grid" id="building-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span>⌕</span><p>沒有找到相符地點</p><small>試試大樓代碼、處室名稱或服務關鍵字。</small>
+      </div>
+    </section>
+
+    <section class="first-visit" id="tips">
+      <div class="first-visit-copy">
+        <p class="section-label">到校前先看</p>
+        <h2>第一次來，先記住這些。</h2>
+      </div>
+      <div class="visit-notes">
+        <article class="visit-note">
+          <span class="visit-symbol" aria-hidden="true">A</span><div><h3>先確認大樓代碼</h3><p>臺科常用 AD、IB、T4 等代碼標示大樓。找到代碼後，再依處室名稱和樓層確認目的地。</p></div>
+        </article>
+        <article class="visit-note">
+          <span class="visit-symbol" aria-hidden="true">時</span><div><h3>時間以單位公告為準</h3><p>行政服務、圖書館與各空間的開放時間不同，連假和學期間也可能調整。出發前請查看官方最新公告。</p></div>
+        </article>
+        <article class="visit-note">
+          <span class="visit-symbol" aria-hidden="true">圖</span><div><h3>用官方地圖核對路線</h3><p>本頁適合快速認識校園；需要精確步行路線或即時交通時，請開啟校方配置圖與交通資訊。</p></div>
+        </article>
+        <a class="official-map-link" href="https://www.ntust.edu.tw/p/412-1000-102.php?Lang=zh-tw" target="_blank" rel="noreferrer">
+          <span class="link-icon">地圖</span><span><strong>開啟臺科大官方校內配置圖</strong><small>查看高解析圖檔與校方最新說明</small></span><span class="link-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark">臺</span>
+      <span><strong>臺科校園導覽</strong><small>臺北校本部</small></span>
+    </a>
+    <div class="footer-copy">
+      <p>校園導覽資訊整理自臺科大公開資料；若資訊有異動，請以校方及各處室公告為準。</p>
+      <div class="source-links">
+        <a href="https://www.ntust.edu.tw/p/412-1000-102.php?Lang=zh-tw" target="_blank" rel="noreferrer">校內配置圖</a>
+        <a href="https://www.ntust.edu.tw/p/404-1000-88778.php?Lang=zh-tw" target="_blank" rel="noreferrer">大樓與處室清單</a>
+        <a href="https://library.ntust.edu.tw/p/412-1049-1962.php?Lang=zh-tw" target="_blank" rel="noreferrer">圖書館開放時間</a>
+      </div>
+    </div>
+    <span class="footer-year">臺北市大安區</span>
+  </footer>
+</body>
+</html>
